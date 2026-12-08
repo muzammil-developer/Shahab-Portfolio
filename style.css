@@ -2042,3 +2042,37 @@ a.contact-item:hover .contact-value { color: var(--gold); }
     gap: 2rem;
   }
 }
+
+/* =========================================================
+   REEL ITEM — MUTE TOGGLE
+   ========================================================= */
+.reel-item-mute {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 4; /* above .reel-item-toggle (z=2) and .reel-item-tag (z=3) */
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease),
+    border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.reel-item-mute svg { width: 14px; height: 14px; }
+.reel-item-mute:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+  transform: scale(1.08);
+}
+.reel-item-mute .ic-sound { display: none; }
+.reel-item.is-unmuted .reel-item-mute .ic-muted { display: none; }
+.reel-item.is-unmuted .reel-item-mute .ic-sound { display: block; }
