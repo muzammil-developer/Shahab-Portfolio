@@ -1443,6 +1443,11 @@ body.cursor-hover .cursor-ring {
   gap: clamp(2rem, 4vw, 3rem) 1rem;
 }
 .stats-grid--three { grid-template-columns: repeat(3, 1fr); }
+.stats-grid--two {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 860px;
+  margin-inline: auto;
+}
 .stat { text-align: center; padding: 0 0.5rem; }
 .stat-num {
   font-family: var(--serif);
@@ -1879,6 +1884,7 @@ a.contact-item:hover .contact-value { color: var(--gold); }
   .service-grid { grid-template-columns: repeat(2, 1fr); }
   .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 2.6rem 1rem; }
   .stats-grid--three { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid--two { grid-template-columns: repeat(2, 1fr); }
   .contact-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-top-row { grid-template-columns: 1fr 1fr; gap: 2.2rem; }
 
@@ -1929,6 +1935,7 @@ a.contact-item:hover .contact-value { color: var(--gold); }
   .service-num { margin: 0; margin-left: auto; }
   .stats-grid { grid-template-columns: 1fr; gap: 2.4rem; }
   .stats-grid--three { grid-template-columns: 1fr; }
+  .stats-grid--two { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
   .footer-top-row { grid-template-columns: 1fr; }
   .hero-name { font-size: clamp(2.6rem, 13vw, 4rem); letter-spacing: 0.01em; }
