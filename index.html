@@ -545,7 +545,6 @@
             <!-- ClearVince Reel -->
             <article class="reel-item" data-reel data-reveal style="--d: 0.02s">
               <div class="reel-item-frame">
-                <!-- YAHAN POSTER ADD KIYA HAI (agar poster img na ho toh black rahega) -->
                 <video
                   class="reel-item-video"
                   poster="selfphoto2.jpeg"
@@ -557,6 +556,7 @@
                 >
                   <source src="collab.mp4" type="video/mp4" />
                 </video>
+
                 <button
                   class="reel-item-toggle"
                   type="button"
@@ -577,12 +577,40 @@
                     <path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" />
                   </svg>
                 </button>
+
+                <!-- NEW: mute/unmute button -->
+                <button
+                  class="reel-item-mute"
+                  type="button"
+                  aria-label="Unmute video"
+                >
+                  <svg
+                    class="ic-muted"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  >
+                    <path d="M11 5L6 9H3v6h3l5 4V5z" />
+                    <path d="M17 9l4 6M21 9l-4 6" />
+                  </svg>
+                  <svg
+                    class="ic-sound"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  >
+                    <path d="M11 5L6 9H3v6h3l5 4V5z" />
+                    <path d="M15.5 8.5a5 5 0 010 7M18 6a9 9 0 010 12" />
+                  </svg>
+                </button>
+
                 <span class="reel-item-tag">ClearVince</span>
               </div>
               <h3 class="reel-item-title">ClearVince Collab</h3>
               <p class="reel-item-sub">Brand Collaboration</p>
             </article>
-
             <!-- VYBE+ Picture (Isme object-fit contain lagaya hai taake picture kate na) -->
             <article class="reel-item" data-reveal style="--d: 0.06s">
               <div class="reel-item-frame">
@@ -598,7 +626,7 @@
               <p class="reel-item-sub">Campaign Shoot</p>
             </article>
 
-            <!-- Blank Reel (Isme bhi poster lagaya hai) -->
+            <!-- Blank Reel -->
             <article class="reel-item" data-reel data-reveal style="--d: 0.1s">
               <div class="reel-item-frame">
                 <video
@@ -612,6 +640,7 @@
                 >
                   <source src="collab2.mp4" type="video/mp4" />
                 </video>
+
                 <button
                   class="reel-item-toggle"
                   type="button"
@@ -630,6 +659,34 @@
                     fill="currentColor"
                   >
                     <path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" />
+                  </svg>
+                </button>
+
+                <!-- NEW: mute/unmute button -->
+                <button
+                  class="reel-item-mute"
+                  type="button"
+                  aria-label="Unmute video"
+                >
+                  <svg
+                    class="ic-muted"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  >
+                    <path d="M11 5L6 9H3v6h3l5 4V5z" />
+                    <path d="M17 9l4 6M21 9l-4 6" />
+                  </svg>
+                  <svg
+                    class="ic-sound"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  >
+                    <path d="M11 5L6 9H3v6h3l5 4V5z" />
+                    <path d="M15.5 8.5a5 5 0 010 7M18 6a9 9 0 010 12" />
                   </svg>
                 </button>
               </div>
