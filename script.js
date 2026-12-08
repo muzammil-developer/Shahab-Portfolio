@@ -293,10 +293,11 @@
     }
   }
 
-  /* ---------- Extra reels grid (hover desktop, click mobile) ---------- */
+  /* ---------- Extra reels grid (hover desktop, click mobile) + per-reel mute ---------- */
   document.querySelectorAll("[data-reel]").forEach((item) => {
     const v = item.querySelector("video");
     const btn = item.querySelector(".reel-item-toggle");
+    const itemMuteBtn = item.querySelector(".reel-item-mute");
     if (!v || !btn) return;
 
     const toggleReel = () => {
@@ -310,10 +311,31 @@
     v.addEventListener("play", () => item.classList.add("is-playing"));
     v.addEventListener("pause", () => item.classList.remove("is-playing"));
 
+    /* --- Per-reel mute/unmute --- */
+    if (itemMuteBtn) {
+      itemMuteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        v.muted = !v.muted;
+        syncReelMute();
+      });
+      const syncReelMute = () => {
+        const unmuted = !v.muted && v.volume > 0;
+        item.classList.toggle("is-unmuted", unmuted);
+        itemMuteBtn.setAttribute(
+          "aria-label",
+          unmuted ? "Mute video" : "Unmute video",
+        );
+      };
+      // Keep icon in sync if muted state changes anywhere else
+      v.addEventListener("volumechange", syncReelMute);
+      syncReelMute();
+    }
+
     if (!isTouch) {
       item.addEventListener("mouseenter", () => {
         if (v.paused) {
-          v.muted = true;
+          // NOTE: we no longer force-mute here so the user's mute choice sticks.
+          // Videos start muted via the HTML `muted` attribute.
           v.play().catch(() => {});
         }
       });
